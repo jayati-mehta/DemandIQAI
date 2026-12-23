@@ -1,4 +1,4 @@
-# DemandIQ — AI Sales Forecasting & Inventory Planning
+# DemandIQ AI - Predicting Retail Sales
 
 AI-powered retail sales forecasting and inventory decision support using Python, machine learning and chronological time-series evaluation.
 
