@@ -1,6 +1,6 @@
 # Learning the AI behind DemandIQ
 
-This is an AI-assisted portfolio experiment, not evidence of independent mastery. Run the code and do the exercises before describing it in an interview.
+Run the complete experiment and work through these exercises before discussing the results in an interview.
 
 1. **Supervised learning:** explain the target (future daily sales) and the inputs (calendar and past sales). Trace one example through feature_row.
 2. **Random forests:** inspect how averaging many decision trees reduces variance. Compare against histogram gradient boosting, which builds trees to improve prior predictions.
@@ -12,4 +12,4 @@ This is an AI-assisted portfolio experiment, not evidence of independent mastery
 
 The model deliberately excludes large language models: this is a predictive AI problem where numeric forecasting and honest evaluation matter more than chat generation. ReviewLens is the natural future project for text-based generative AI.
 
-Before publishing personal résumé claims, Jayati should personally run and explain the experiment, document her contributions and retain the AI-assistance disclosure.
+Before describing this project on a résumé, run and explain the experiment and document the specific work and results you can substantiate.
