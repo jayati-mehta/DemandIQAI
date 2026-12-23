@@ -32,3 +32,35 @@ Safety stock assumes independent daily forecast errors and a normal approximatio
 docker build -t demandiq .
 docker run --rm -p 8501:8501 demandiq
 ```
+
+
+## AI research track: model selection and Kaggle
+
+The AI Model Lab (sidebar page in the Streamlit app) and `ai_forecast.py` extend the original dashboard into a reproducible forecasting experiment:
+
+- Two trained supervised ML models: random forest and histogram gradient boosting.
+- Seven-day seasonal-naive baseline, allowed to win if it performs better.
+- Calendar, lagged demand and rolling-mean features; each feature uses only history available at forecast time.
+- Three chronological validation folds with recursive 28-day forecasts; select by average validation MAE.
+- One separate final 28-day test block; compare only the selected model with the baseline.
+- MAE, RMSE, WAPE (undefined for zero total sales) and RMSLE; no assumed accuracy.
+- Refitting after evaluation to generate a future forecast.
+
+Run the research track on the bundled demonstration data:
+
+```bash
+python ai_forecast.py --sku SKU1 --output evaluation.json
+python -m unittest -v test_ai_forecast
+```
+
+### Real-data experiment (Kaggle)
+
+Use the official [Store Sales — Time Series Forecasting](https://www.kaggle.com/competitions/store-sales-time-series-forecasting/data) competition's `train.csv` (Corporación Favorita grocery sales). Review and accept Kaggle's data-access conditions yourself; download the file locally and do not commit it.
+
+```bash
+python ai_forecast.py --favorita /path/to/train.csv --store 1 --family "GROCERY I" --output favorita-evaluation.json
+```
+
+This is a single store/product-family experiment, not a leaderboard submission. It predicts observed sales, not unconstrained demand; stockout data are absent. Missing dates are not silently filled as zeros; the adapter uses the latest contiguous segment and needs at least 196 days. Promotion values are intentionally excluded because future promotion availability must be justified. No real-data metrics are claimed until a local Kaggle run is performed.
+
+See [AI study guide](docs/AI_STUDY.md) for practical exercises and [evidence](evidence/) for the bundled synthetic evaluation reports.
