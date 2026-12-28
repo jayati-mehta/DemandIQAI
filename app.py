@@ -83,12 +83,12 @@ if page == "Inventory planner":
     daily = future.forecast.iloc[:lead].mean()
     plan = inventory(daily, uncertainty, lead, stock)
     st.subheader(f"Inventory decision · {sku}")
-    st.write("The reorder point combines what you expect to sell while a supplier delivers new stock with a buffer for uncertain demand. Change the assumptions to see how the order recommendation responds.")
+    st.write("The reorder point combines what you expect to sell while a supplier delivers new stock with a buffer for uncertain demand. Change the assumptions to see how the order recommendation responds. All quantities below are in units.")
     a,b,c,d = st.columns(4)
-    a.metric(f"Expected sales ({horizon} days)", f"{upcoming.forecast.sum():,.0f} units")
-    b.metric("Safety stock", f"{plan['safety_stock']:,} units")
-    c.metric("Reorder point", f"{plan['reorder_point']:,} units")
-    d.metric("Suggested order", f"{plan['suggested_order']:,} units")
+    a.metric(f"Expected sales ({horizon} days)", f"{upcoming.forecast.sum():,.0f}")
+    b.metric("Safety stock", f"{plan['safety_stock']:,}")
+    c.metric("Reorder point", f"{plan['reorder_point']:,}")
+    d.metric("Suggested order", f"{plan['suggested_order']:,}")
     if plan["suggested_order"]:
         st.warning(f"Inventory is below the reorder point. The planner suggests ordering {plan['suggested_order']:,} units to restore stock to that level.")
     else:
