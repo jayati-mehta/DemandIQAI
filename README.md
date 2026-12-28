@@ -15,6 +15,12 @@ streamlit run app.py
 pytest -q
 ```
 
+## Explore the dashboard
+
+Choose a product and adjust forecast days, supplier lead time and available inventory in the sidebar. The planner compares stock on hand with the calculated reorder point, shows actual and predicted sales in one chart and explains the forecast error measures. Export the displayed forecast as CSV. The AI Model Lab offers a separate comparison of validation errors, final test performance and a forecast from the selected model.
+
+The dashboard also includes automated Streamlit interaction tests. Run the full suite with `python -m pytest -q`.
+
 ## Data and methodology
 The bundled CSV contains 365 days for three fictional SKUs (1,095 rows), generated with seed 42, weekly and annual seasonality, drift and random noise. It contains no real retailer records. The dashboard reports MAE, RMSE and WAPE computed at runtime, not invented results. After evaluation the model is refitted on all observations.
 
