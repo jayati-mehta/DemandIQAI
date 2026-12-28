@@ -85,7 +85,7 @@ if page == "Inventory planner":
     st.subheader(f"Inventory decision · {sku}")
     st.write("The reorder point combines what you expect to sell while a supplier delivers new stock with a buffer for uncertain demand. Change the assumptions to see how the order recommendation responds.")
     a,b,c,d = st.columns(4)
-    a.metric("Expected sales", f"{upcoming.forecast.sum():,.0f}", f"Over {horizon} days", delta_color="off")
+    a.metric(f"Expected sales ({horizon} days)", f"{upcoming.forecast.sum():,.0f} units")
     b.metric("Safety stock", f"{plan['safety_stock']:,} units")
     c.metric("Reorder point", f"{plan['reorder_point']:,} units")
     d.metric("Suggested order", f"{plan['suggested_order']:,} units")
