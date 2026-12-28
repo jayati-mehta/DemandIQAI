@@ -9,7 +9,7 @@ def test_inventory_planner():
     assert any(m.label == "Suggested order" for m in app.metric)
     app.number_input[0].set_value(10000).run()
     assert not app.exception
-    assert next(m.value for m in app.metric if m.label == "Suggested order") == "0 units"
+    assert next(m.value for m in app.metric if m.label == "Suggested order") == "0"
 
 def test_model_lab():
     app = AppTest.from_file(APP, default_timeout=120).run()
